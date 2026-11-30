@@ -9,8 +9,7 @@ enum class BlockType
     RoundedRect,
     Rect,
     Diamond,
-    Parallelogram,
-    None
+    Parallelogram
 };
 
 struct Connection

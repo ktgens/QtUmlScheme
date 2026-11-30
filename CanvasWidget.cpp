@@ -30,9 +30,6 @@ void CanvasWidget::addBlock(BlockType type, const QString &text)
     case BlockType::Parallelogram:
         block = new ParallelogramBlock(QRect(50, 50, 160, 55), label);
         break;
-    case BlockType::None:
-        block = new NoneBlock(QRect(50, 50, 140, 40), label);
-        break;
     }
 
     if (block) {
