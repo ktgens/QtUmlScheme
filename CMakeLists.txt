@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(QtBlockScheme LANGUAGES CXX)
+project(QtUmlScheme LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -16,12 +16,12 @@ endif()
 
 find_package(Qt5 COMPONENTS Widgets REQUIRED)
 
-add_executable(QtBlockScheme
+add_executable(QtUmlScheme
     main.cpp
-    BlockItem.h
-    BlockItem.cpp
-    CanvasWidget.h
-    CanvasWidget.cpp
+    UmlItem.h
+    UmlItem.cpp
+    UmlScene.h
+    UmlScene.cpp
 )
 
-target_link_libraries(QtBlockScheme PRIVATE Qt5::Widgets)
+target_link_libraries(QtUmlScheme PRIVATE Qt5::Widgets)
