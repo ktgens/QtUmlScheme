@@ -48,10 +48,3 @@ public:
     using BlockItem::BlockItem;
     void draw(QPainter &painter, bool selected) const override;
 };
-
-class NoneBlock : public BlockItem
-{
-public:
-    using BlockItem::BlockItem;
-    void draw(QPainter &painter, bool selected) const override;
-};
