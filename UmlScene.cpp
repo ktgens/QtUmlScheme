@@ -1,5 +1,9 @@
 #include "UmlScene.h"
+#include "parser/uml_parser.h"
 #include <QGraphicsSceneMouseEvent>
+#include <QFileDialog>
+#include <QMessageBox>
+#include <QHash>
 
 UmlScene::UmlScene(QObject *parent)
     : QGraphicsScene(parent)
@@ -39,6 +43,59 @@ void UmlScene::deleteSelected()
         delete uml;
     }
     m_connectFrom = nullptr;
+}
+
+void UmlScene::loadFromCode()
+{
+    QString filePath = QFileDialog::getOpenFileName(
+        nullptr, "Выберите C++ файл для разбора (yacc/lex)", "",
+        "C++ файлы (*.h *.hpp *.cpp);;Все файлы (*.*)");
+    if (filePath.isEmpty()) return;
+
+    std::vector<ParsedClass> parsed = parseCppWithYaccLex(filePath.toStdString());
+    if (parsed.empty()) {
+        QMessageBox::information(nullptr, "Разбор кода", "Классы/структуры в файле не найдены.");
+        return;
+    }
+
+    clear();
+    m_connectFrom = nullptr;
+
+    QHash<QString, UmlItem*> createdByName;
+    int col = 0;
+    int row = 0;
+
+    for (const ParsedClass &cls : parsed) {
+        QStringList memberLines;
+        for (const std::string &m : cls.members) {
+            memberLines << QString::fromStdString(m);
+        }
+
+        UmlType type = cls.isInterface ? UmlType::Interface : UmlType::Class;
+        QString className = QString::fromStdString(cls.name);
+        UmlItem *item = new UmlItem(type, className, memberLines.join("\n"));
+        item->setPos(40 + col * 210, 40 + row * 155);
+        addItem(item);
+        createdByName.insert(className, item);
+
+        col++;
+        if (col >= 3) {
+            col = 0;
+            row++;
+        }
+    }
+
+    for (const ParsedClass &cls : parsed) {
+        if (cls.baseClass.empty()) continue;
+        UmlItem *derived = createdByName.value(QString::fromStdString(cls.name), nullptr);
+        UmlItem *base = createdByName.value(QString::fromStdString(cls.baseClass), nullptr);
+        if (derived && base && derived != base) {
+            UmlLink *link = new UmlLink(derived, base);
+            derived->addLink(link);
+            base->addLink(link);
+            addItem(link);
+        }
+    }
 }
 
 void UmlScene::mousePressEvent(QGraphicsSceneMouseEvent *event)

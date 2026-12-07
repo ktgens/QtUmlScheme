@@ -8,7 +8,12 @@
 enum class UmlType
 {
     Class,
-    Interface
+    Interface,
+    RoundedRect,
+    Rect,
+    Diamond,
+    Parallelogram,
+    None
 };
 
 class UmlLink;

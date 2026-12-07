@@ -18,28 +18,31 @@ int main(int argc, char *argv[])
     app.setPalette(fusion->standardPalette());
 
     QMainWindow window;
-    window.setWindowTitle("Построитель UML-диаграмм (ЛР5)");
-    window.resize(900, 600);
+    window.setWindowTitle("Построитель UML и блок-схем (ЛР5 / ЛР6 / ЛР8)");
+    window.resize(980, 620);
 
     UmlScene *scene = new UmlScene(&window);
     QGraphicsView *view = new QGraphicsView(scene, &window);
     view->setRenderHint(QPainter::Antialiasing);
     window.setCentralWidget(view);
 
-    QToolBar *toolbar = window.addToolBar("UML");
+    QToolBar *toolbar = window.addToolBar("Элементы");
 
     QComboBox *typeCombo = new QComboBox(&window);
-    typeCombo->addItems({"Class", "Interface"});
+    typeCombo->addItems({
+        "Class", "Interface",
+        "RoundedRect", "Rect", "Diamond", "Parallelogram", "None"
+    });
     toolbar->addWidget(typeCombo);
 
     QLineEdit *nameEdit = new QLineEdit(&window);
     nameEdit->setPlaceholderText("Имя...");
-    nameEdit->setMaximumWidth(140);
+    nameEdit->setMaximumWidth(130);
     toolbar->addWidget(nameEdit);
 
     QLineEdit *descEdit = new QLineEdit(&window);
     descEdit->setPlaceholderText("Описание...");
-    descEdit->setMaximumWidth(180);
+    descEdit->setMaximumWidth(160);
     toolbar->addWidget(descEdit);
 
     toolbar->addAction("Добавить", scene, [scene, typeCombo, nameEdit, descEdit]() {
@@ -52,6 +55,7 @@ int main(int argc, char *argv[])
     QObject::connect(connectAct, &QAction::toggled, scene, &UmlScene::setConnectMode);
 
     toolbar->addAction("Удалить", scene, &UmlScene::deleteSelected);
+    toolbar->addAction("Из кода (yacc/lex)", scene, &UmlScene::loadFromCode);
 
     window.show();
     return app.exec();

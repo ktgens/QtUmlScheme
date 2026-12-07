@@ -14,6 +14,7 @@ public slots:
     void addUmlItem(UmlType type, const QString &name, const QString &description);
     void setConnectMode(bool enabled);
     void deleteSelected();
+    void loadFromCode();
 
 protected:
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
